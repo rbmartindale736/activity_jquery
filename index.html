@@ -1,1 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Common Uses of jQuery</title>
 
+<!-- Local jQuery file -->
+<script src="jquery-3.7.1.min.js"></script>
+
+<!-- Fallback to CDN if local file fails -->
+<script>
+if (typeof jQuery == "undefined") {
+    document.write('<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>');
+}
+</script>
+
+<!-- jQuery Validation Plugin -->
+<script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 40px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea {
+    width: 300px;
+}
+
+.error {
+    color: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Common Uses of jQuery</h1>
+
+<p id="summary">
+jQuery is a popular JavaScript library that helps developers easily manipulate HTML elements,
+handle events, and create dynamic web pages. It simplifies complex JavaScript tasks such as
+changing styles, handling form submissions, and validating user input. Because of its simple
+syntax and wide support, jQuery is commonly used to improve user interaction on websites.
+</p>
+
+<!-- Anchor links -->
+<p>
+<a href="#contactForm">Go to Contact Form</a>
+</p>
+
+<h2 id="contactForm">Contact Form</h2>
+
+<form id="contactFormElement">
+
+<label for="name">Name</label>
+<input type="text" name="name" required>
+
+<label for="email">Email</label>
+<input type="email" name="email" required>
+
+<label for="message">Message</label>
+<textarea name="message" required></textarea>
+
+<br><br>
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+$(document).ready(function(){
+
+    // Change text color of summary paragraph
+    $("#summary").css("color", "blue");
+
+    // jQuery validation
+    $("#contactFormElement").validate({
+        rules:{
+            name: "required",
+            email:{
+                required:true,
+                email:true
+            },
+            message:"required"
+        },
+        messages:{
+            name:"Name",
+            email:"Email",
+            message:"Message"
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
